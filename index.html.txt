@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boutique AR - Luxury Fashion</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{text-align:center;padding:50px 20px;background:linear-gradient(#111,#000);border-bottom:2px solid #d4af37}
+.logo{font-size:55px;color:#d4af37;letter-spacing:8px;font-weight:900}
+.logo span{font-size:22px;display:block;letter-spacing:12px;margin-top:10px;color:#fff}
+.sub{color:#d4af37;margin-top:10px;letter-spacing:3px}
+.hero{padding:25px;text-align:center;background:#d4af37;color:#000;font-weight:700}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:30px;max-width:1100px;margin:auto}
+.card{background:#1a1a1a;border:1px solid #d4af37;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:15px}
+.card .img{height:280px;display:flex;align-items:center;justify-content:center;font-size:70px}
+.card h3{margin:15px 0 5px;color:#d4af37}
+.card p{color:#ccc;font-size:14px}
+.price{font-size:20px;font-weight:800;margin:10px 0;color:#fff}
+button{background:#d4af37;border:none;padding:12px 20px;border-radius:25px;font-weight:800;cursor:pointer;width:85%}
+button:hover{background:#fff}
+#cart{position:fixed;bottom:20px;left:20px;right:20px;background:#d4af37;color:#000;padding:15px;border-radius:15px;display:none;text-align:center;font-weight:800}
+#cart a{display:block;background:#000;color:#d4af37;padding:12px;border-radius:10px;margin-top:10px;text-decoration:none}
+footer{text-align:center;padding:30px;color:#888}
+input{width:100%;padding:10px;margin:5px 0;border-radius:8px;border:1px solid #d4af37;background:#111;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AR</div>
+<div class="logo"><span>BOUTIQUE AR</span></div>
+<div class="sub">LUXURY • FASHION • STYLE</div>
+<p style="margin-top:15px">توصيل لكل سوريا | شحن سريع | دفع عند الاستلام</p>
+</header>
+<div class="hero">✨ تشكيلة الشتاء الجديدة - بيجاما كيمون جاكار ✨</div>
+
+<div class="products">
+  <div class="card">
+    <div class="img" style="background:#1a1a1a">🖤</div>
+    <h3>بيجاما كيمون جاكار - أسود</h3>
+    <p>المقاس: 36 - 46 | قماش جاكار فاخر</p>
+    <div class="price">900 ل.س</div>
+    <button onclick="add('بيجاما كيمون - أسود',900)">أضف للسلة 🛒</button>
+  </div>
+  <div class="card">
+    <div class="img" style="background:#2a2a2a">🩶</div>
+    <h3>بيجاما كيمون جاكار - رمادي</h3>
+    <p>المقاس: 36 - 46 | قماش جاكار فاخر</p>
+    <div class="price">900 ل.س</div>
+    <button onclick="add('بيجاما كيمون - رمادي',900)">أضف للسلة 🛒</button>
+  </div>
+  <div class="card">
+    <div class="img" style="background:#3b2a1a">🤎</div>
+    <h3>بيجاما كيمون جاكار - بني</h3>
+    <p>المقاس: 36 - 46 | قماش جاكار فاخر</p>
+    <div class="price">900 ل.س</div>
+    <button onclick="add('بيجاما كيمون - بني',900)">أضف للسلة 🛒</button>
+  </div>
+  <div class="card">
+    <div class="img" style="background:#e8dcc3;color:#000">🤍</div>
+    <h3>بيجاما كيمون جاكار - بيج</h3>
+    <p>المقاس: 36 - 46 | قماش جاكار فاخر</p>
+    <div class="price">900 ل.س</div>
+    <button onclick="add('بيجاما كيمون - بيج',900)">أضف للسلة 🛒</button>
+  </div>
+</div>
+
+<div id="cart">
+  <div id="cartText"></div>
+  <a id="waLink" target="_blank">اطلب عبر واتساب ✅</a>
+</div>
+
+<footer>
+  <p>Boutique AR - Aazaz, Aleppo</p>
+  <p>للطلب: واتساب 963983501874+</p>
+  <p style="margin-top:10px">لتعديل أي سعر أو اسم، افتح ملف index.html بالمفكرة وغير الرقم واحفظ - وارجع ارفعو على Netlify</p>
+</footer>
+
+<script>
+let items=[];
+function add(name,price){
+  items.push(name);
+  let total = items.length*900;
+  document.getElementById('cart').style.display='block';
+  document.getElementById('cartText').innerText = 'عندك ' + items.length + ' منتج بالسلة - المجموع: ' + total + ' | ' + items.join(' + ');
+  let msg = encodeURIComponent('مرحبا Boutique AR، بدي اطلب: ' + items.join(' + ') + ' - المجموع: ' + total);
+  document.getElementById('waLink').href = 'https://wa.me/963983501874?text=' + msg;
+}
+</script>
+</body>
+</html>
